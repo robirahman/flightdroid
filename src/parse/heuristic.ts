@@ -5,6 +5,7 @@ import {
   airlineCodeFromAnyName,
   airlineFromSender,
   airlineName,
+  isAutomatedSender,
   usesMonthFirstDates,
 } from '../data/airlines';
 import { airportForName, airportNameIndex, getAirport, namesAirport } from '../lib/airports';
@@ -641,9 +642,13 @@ export function scanText(rawText: string, email: EmailMessage): HeuristicResult 
     });
   });
 
+  // People write about flights they haven't booked ("Person: AA 1433, TUL->CLT->NAS, $552").
+  // From a person rather than a booking system, a flight needs a booking code or a time.
+  const trusted = isAutomatedSender(email.from) ? out : out.filter((f) => f.confirmation || f.departure.length > 10);
+
   // The same flight is often listed twice (summary + details); keep the most complete mention.
   const byKey = new Map<string, ParsedFlight>();
-  for (const f of out) {
+  for (const f of trusted) {
     const key = `${f.flightNumber || `${f.from}${f.to}`}@${f.departure.slice(0, 10)}`;
     const prev = byKey.get(key);
     if (!prev || score(f) > score(prev)) byKey.set(key, f);

@@ -126,3 +126,14 @@ export function airlineFromSender(from: string): string | undefined {
   for (const [d, code] of Object.entries(AIRLINE_DOMAINS)) if (domain === d || domain.endsWith(`.${d}`)) return code;
   return undefined;
 }
+
+/**
+ * Whether an email comes from an airline, travel agency or other automated booking system,
+ * rather than from a person ("Robi <robi@gmail.com>").
+ */
+export function isAutomatedSender(from: string): boolean {
+  const address = from.match(/<([^>]+)>/)?.[1] ?? from;
+  const [local = '', domain = ''] = address.toLowerCase().split('@');
+  if (airlineFromSender(from) || TRAVEL_AGENCY_DOMAINS.some((d) => domain === d || domain.endsWith(`.${d}`))) return true;
+  return /no-?reply|do-?not-?reply|notif|info|reserv|book|confirm|travel|ticket|itinerar|service|support|news|mailer|account|alert|trip|flight|customer|cs$|hello|team/.test(local);
+}

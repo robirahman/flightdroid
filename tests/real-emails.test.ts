@@ -73,3 +73,24 @@ describe('reported false positives', () => {
     expect(parseEmail(forwarded)).toEqual([expect.objectContaining({ flightNumber: '495', from: 'JFK', to: 'CLT' })]);
   });
 });
+
+describe('reported false positives (continued)', () => {
+  it('the same suggestion list in the thread\'s first message, or forwarded, is not a booking either', () => {
+    const text = fixture('real-reply-thread.txt').replace(/^[\s\S]*?wrote:\n/, '');
+    for (const subject of ['Bahamas trip itinerary', 'Fwd: Bahamas trip itinerary']) {
+      const email: EmailMessage = { id: 'r5', subject, from: 'Sam Friend <sam.friend@gmail.com>', date: Date.UTC(2021, 11, 18), text };
+      expect(parseEmail(email)).toEqual([]);
+    }
+  });
+
+  it('a booking forwarded by a person still counts when it has a code or times', () => {
+    const email: EmailMessage = {
+      id: 'r6',
+      subject: 'Fwd: Your trip confirmation',
+      from: 'Sam Friend <sam.friend@gmail.com>',
+      date: Date.UTC(2022, 0, 2),
+      text: 'Confirmation code: QWERTY\nAA 495\nSat, Jan 15, 2022\nJFK 6:00 AM\nCLT 8:05 AM',
+    };
+    expect(parseEmail(email)).toEqual([expect.objectContaining({ flightNumber: '495', from: 'JFK', to: 'CLT' })]);
+  });
+});
