@@ -117,6 +117,11 @@ function findFlightNumbers(text: string): FlightHit[] {
     const code = airlineCodeFromAnyName(m[1]);
     if (code) hits.push({ index: m.index, end: m.index + m[0].length, airline: code, number: String(Number(m[2])) });
   }
+  // "Flight Z0702", "Vuelo XY 123": right after the word "flight", any two-character code is an
+  // airline code, even one missing from the list above. (Case-sensitive, so "flight to 123" isn't.)
+  for (const m of matches(text, /\b(?:[Ff]light|FLIGHT|[Vv]uelo|VUELO|[Vv]olo|VOLO|[Vv]oo|[Vv]ol|VOL|[Ff]lug|FLUG)\s*(?:#|[Nn]o\.?|[Nn]umber)?\s*:?\s*([A-Z][A-Z0-9]|[0-9][A-Z])\s?(\d{1,4})\b(?![:/.,]\d)/g)) {
+    hits.push({ index: m.index, end: m.index + m[0].length, airline: m[1], number: String(Number(m[2])) });
+  }
   // "Flight 1234", "Vuelo nº 1234" (carrier comes from the email)
   const generic = new RegExp(`\\b${FLIGHT_WORD}\\s*(?:number|numero|no\\.?|n[º°o]\\.?|nr\\.?|#)?\\s*:?\\s*(\\d{1,4})\\b(?!\\s*(?:of\\b|de\\b|di\\b|:|\\/))`, 'gi');
   for (const m of matches(text, generic)) {

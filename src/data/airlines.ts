@@ -35,7 +35,9 @@ export const AIRLINES: Record<string, string> = {
   BC: 'Skymark', NU: 'Japan Transocean Air', '7G': 'StarFlyer', IT: 'Tigerair Taiwan', JX: 'STARLUX', BI: 'Royal Brunei',
   QZ: 'Indonesia AirAsia', JT: 'Lion Air', ID: 'Batik Air', OD: 'Batik Air Malaysia', '5W': 'Wizz Air Abu Dhabi',
   WK: 'Edelweiss', '4Y': 'Discover Airlines', EJ: 'New England Airlines', KS: 'PenAir', '3M': 'Silver Airways',
-  XP: 'Avelo Airlines', '8D': 'FitsAir', VX: 'Virgin America',
+  XP: 'Avelo Airlines', '8D': 'FitsAir', VX: 'Virgin America', Z0: 'Norse Atlantic UK', N0: 'Norse Atlantic Airways',
+  VF: 'AJet', D8: 'Norwegian Air Sweden', OG: 'PLAY', BF: 'French bee', F3: 'flyadeal', DX: 'DAT', '2L': 'Helvetic Airways',
+  HF: 'Air Côte d\'Ivoire', '8U': 'Afriqiyah Airways', IZ: 'Arkia', '6H': 'Israir', '9U': 'Air Moldova', 'H4': 'HiSky',
 };
 
 const normalize = (s: string) => s.toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
@@ -101,6 +103,7 @@ export const AIRLINE_DOMAINS: Record<string, string> = {
   'thaiairways.com': 'TG', 'vietnamairlines.com': 'VN', 'malaysiaairlines.com': 'MH',
   'philippineairlines.com': 'PR', 'garuda-indonesia.com': 'GA', 'airchina.com': 'CA', 'csair.com': 'CZ', 'ceair.com': 'MU',
   'hawaiianair.com': 'HA', 'jetstar.com': 'JQ', 'flyscoot.com': 'TR', 'cebupacificair.com': '5J',
+  'flynorse.com': 'Z0', 'ajet.com': 'VF', 'flyplay.com': 'OG', 'frenchbee.com': 'BF', 'flyadeal.com': 'F3',
 };
 
 /** Online travel agencies and corporate booking tools whose emails carry other airlines' flights. */

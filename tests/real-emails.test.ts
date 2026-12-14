@@ -94,3 +94,25 @@ describe('reported false positives (continued)', () => {
     expect(parseEmail(email)).toEqual([expect.objectContaining({ flightNumber: '495', from: 'JFK', to: 'CLT' })]);
   });
 });
+
+describe('reported emails (airline codes)', () => {
+  it('Norse: airline code with a digit (Z0), not in the old airline list', () => {
+    const email: EmailMessage = {
+      id: 'r7',
+      subject: 'Your booking confirmation PLMQWE',
+      from: 'Norse <support@flynorse.com>',
+      date: Date.UTC(2025, 7, 29),
+      text: fixture('real-norse-en.txt'),
+    };
+    expect(parseEmail(email)).toEqual([
+      expect.objectContaining({ airline: 'Z0', flightNumber: '702', from: 'JFK', to: 'LGW', departure: '2025-11-07T18:05', arrival: '2025-11-08T06:00', confirmation: 'PLMQWE' }),
+    ]);
+  });
+
+  it('accepts an unknown airline code right after the word "Flight"', () => {
+    const text = 'Booking confirmation ABC123\nFlight Q7 455\nMon, 3 Mar 2025\nJFK 10:00\nLHR 22:00';
+    expect(parseEmail({ id: 'x', subject: 'Itinerary', from: 'Some Air <noreply@someair.example>', date: Date.UTC(2025, 0, 1), text })).toEqual([
+      expect.objectContaining({ airline: 'Q7', flightNumber: '455', from: 'JFK', to: 'LHR' }),
+    ]);
+  });
+});
